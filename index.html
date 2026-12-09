@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SSC CGL Roadmap</title>
+<meta name="claude:search" content="A free bilingual (Hindi and English) SSC CGL preparation site. A 6-month planner with weekly tick boxes and day cards links to a lesson for every topic with notes, a worked example and practice questions, plus full timed Tier 1 and Tier 2 mock tests with negative marking and answer review. Also called a study planner, test series or exam prep app.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a student's study companion, clear and calm
+   IDEA a study diary that opens into lessons and an exam hall: planner pages, lesson pages, a test screen
+   PICTURE planner: 26-week month board; lesson: notes + practice cards; mock: the exam screen with timer and question palette
+   COLOUR light only: white ground, near-black ink, subject colours red/blue/green/violet/orange, green for correct, red for wrong
+   TYPE Archivo 800 heads + Inter / Noto Sans Devanagari text
+   LAYOUT sticky top bar (logo, Plan / Mocks, language switch); content max 1240; mock screen = question left, palette right, stacked on phone */
+:root{color-scheme:light;--bg:#fff;--pale:#f6f7f9;--ink:#14161b;--soft:#5d6371;--line:#e3e5ea;--ok:#2e9d4a;--bad:#d92d20;--m:#e4002b;--r:#0072ce;--e:#00a651;--g:#8e44ad;--c:#f28c00;--x:#2b78e4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 Inter,'Noto Sans Devanagari',system-ui,sans-serif;margin:0;overflow-x:clip}
+body.hi{font-family:'Noto Sans Devanagari',Inter,system-ui,sans-serif}
+.band{padding-block:clamp(20px,3vw,38px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--pale)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Archivo,'Noto Sans Devanagari',Inter,sans-serif;letter-spacing:-.02em;line-height:1.15;margin:0}
+body.hi h1,body.hi h2,body.hi h3{font-family:'Noto Sans Devanagari',Archivo,sans-serif;letter-spacing:0}
+h1{font-size:clamp(28px,4.2vw,44px);font-weight:800}
+h2{font-size:clamp(20px,2.5vw,27px);font-weight:800}
+h3{font-size:17px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.soft{color:var(--soft)}
+.k{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.btn{font:700 14px Inter,'Noto Sans Devanagari',sans-serif;border:1.5px solid var(--ink);background:var(--ink);color:#fff;border-radius:10px;padding:0 16px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:13px}
+.btn:disabled{opacity:.35;cursor:default}
+input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--ok);cursor:pointer;flex:none}
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:0 max(4vw,16px)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#fff;z-index:11}
+.bar .in{display:flex;align-items:center;gap:8px;min-height:58px;flex-wrap:wrap}
+.logo{font:800 17px Archivo,sans-serif;text-decoration:none;margin-right:auto;white-space:nowrap}
+.nav a{font-weight:700;font-size:14px;text-decoration:none;padding:8px 12px;border-radius:8px;color:var(--soft)}
+.nav a[aria-current=page]{color:var(--ink);background:var(--pale)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:20px;overflow:hidden}
+.lang button{border:0;background:#fff;font:700 13px Inter,'Noto Sans Devanagari',sans-serif;padding:0 12px;min-height:34px;cursor:pointer;color:var(--ink)}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+/* shared */
+.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.2em,1fr));gap:10px;margin-top:14px}
+.tile{background:var(--pale);border-radius:12px;padding:9px 13px}
+.alt .tile{background:#fff;border:1px solid var(--line)}
+.tile b{display:block;font:800 clamp(19px,2.3vw,25px) Archivo,'Noto Sans Devanagari',sans-serif;white-space:nowrap}
+.tile span{font-size:12.5px;color:var(--soft)}
+.prog{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center}
+.pbar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;border:1.5px solid var(--ink)}
+.pbar b{display:block;height:100%;background:var(--ok)}
+.ptxt{font-weight:700;font-size:14px;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;font-weight:600;margin-top:14px}
+.legend span{display:flex;align-items:center;gap:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--soft);font-weight:600;white-space:nowrap}
+.tl{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 30%,transparent);text-underline-offset:3px}
+.tl:hover{text-decoration-color:currentColor}
+/* planner */
+.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media(max-width:900px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mon{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer}
+.mon:hover{border-color:var(--ink)}
+.mon[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.mon .t{font:800 15px Archivo,'Noto Sans Devanagari',sans-serif}
+.mon .s{font-size:12.5px;color:var(--soft);margin-bottom:8px}
+.wks{display:flex;gap:5px;flex-wrap:wrap}
+.wk{width:30px;height:30px;border-radius:7px;border:1.5px solid var(--line);background:#fff;position:relative;overflow:hidden;font:700 11px Inter,sans-serif;color:var(--ink);cursor:pointer;padding:0;display:grid;place-items:center}
+.wk i{position:absolute;left:0;bottom:0;right:0;background:color-mix(in srgb,var(--ok) 35%,#fff)}
+.wk span{position:relative}
+.wk.sel{border-color:var(--ink);background:var(--ink);color:#fff}
+.wk.sel i{background:color-mix(in srgb,var(--ok) 70%,var(--ink))}
+.mbar{height:6px;border-radius:3px;background:var(--line);margin-top:10px;overflow:hidden}
+.mbar b{display:block;height:100%;background:var(--ok)}
+.mt th,.mt td{min-width:auto}
+.mt td{background:#fff}
+.mt tr.wdone td{background:#eef8f0}
+.mt td:first-child{width:1%}
+.wcell{display:grid;gap:4px;white-space:nowrap;min-width:8.5em}
+.wcell label{display:flex;gap:8px;align-items:center;font-weight:800;font-size:15px;cursor:pointer}
+.wcell span{font-size:12px;color:var(--soft)}
+.tp{min-width:7.5em}
+.wdone .tp a{color:var(--soft);text-decoration:line-through}
+@media(max-width:640px){.mt thead{display:none}.mt tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.mt td{border:0;padding:4px 0;background:transparent}.mt tr.wdone{background:#eef8f0}.mt td[data-l]::before{content:attr(data-l);display:block;font-size:11.5px;color:var(--soft);font-weight:600}}
+.whead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
+.navb{display:flex;gap:8px;flex-wrap:wrap}
+.stack{display:flex;height:28px;border-radius:8px;overflow:hidden;margin-top:14px}
+.stack span{display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;padding:0 4px}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+@media(max-width:1000px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.days{grid-template-columns:1fr}}
+.day{border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:13px;display:flex;flex-direction:column}
+.day.sun{background:#f1f6ff;border-color:#cfe0fb}
+.dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.dh .d{font:800 16px Archivo,'Noto Sans Devanagari',sans-serif}
+.dh .dt{font-size:12.5px;color:var(--soft);white-space:nowrap}
+.task{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:start;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.45}
+.task input{margin-top:1px}
+.task .tx b{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sc)}
+.task .tx b a{color:var(--sc)}
+.task .tm{font-size:12.5px;color:var(--soft);white-space:nowrap;text-align:right}
+.task.done .tx>span{color:var(--soft);text-decoration:line-through}
+.dfoot{margin-top:auto;padding-top:8px;border-top:1.5px solid var(--ink);display:flex;justify-content:space-between;font-size:13px;font-weight:700}
+.dfoot span:last-child{color:var(--soft);font-weight:600}
+/* lesson */
+.crumb{font-size:13px;font-weight:600;color:var(--soft);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
+@media(max-width:720px){.lhead{grid-template-columns:1fr}}
+.ltabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-top:18px;overflow-x:auto}
+.ltabs button{font:700 14.5px Inter,'Noto Sans Devanagari',sans-serif;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 14px;min-height:46px;cursor:pointer;color:var(--soft);white-space:nowrap}
+.ltabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--sc)}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px;padding:0;list-style:none;counter-reset:n}
+@media(max-width:760px){.notes{grid-template-columns:1fr}}
+.notes li{background:#fff;border:1px solid var(--line);border-left:4px solid var(--sc);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.6}
+.ex{background:#fff;border:1.5px solid var(--sc);border-radius:14px;padding:18px;margin-top:18px;max-width:820px}
+.ex .q{font-weight:600;font-size:16px;white-space:pre-wrap}
+.ex ol{margin:12px 0 0;padding-left:22px;display:grid;gap:8px;font-size:15px}
+.qcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px;max-width:880px}
+.qn{font-size:12.5px;font-weight:700;color:var(--soft)}
+.qt{font-size:15.5px;font-weight:600;margin:4px 0 10px;white-space:pre-wrap}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;font:500 15px Inter,'Noto Sans Devanagari',sans-serif;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;min-height:44px;cursor:pointer;color:var(--ink)}
+.opt b{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.sel{border-color:var(--x);background:#eef4fd}
+.opt.right{border-color:var(--ok);background:#eaf7ed}
+.opt.right b{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:#fdeceb}
+.opt.wrong b{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.xp{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--pale);font-size:14.5px}
+.score{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.pill{font-weight:700;font-size:13.5px;padding:6px 12px;border-radius:20px;background:var(--pale)}
+.vid{position:relative;aspect-ratio:16/9;max-width:900px;margin-top:14px;border-radius:14px;overflow:hidden;background:#000}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.topper{margin-top:18px;max-width:900px;background:var(--pale);border-radius:14px;padding:14px 16px;display:grid;gap:6px;font-size:14.5px}
+.empty{background:var(--pale);border-radius:12px;padding:18px;margin-top:18px;max-width:720px}
+.extra{display:grid;gap:8px;margin-top:14px;max-width:720px}
+.extra a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:600}
+.extra a span{display:block;font-weight:400;font-size:12.5px;color:var(--soft)}
+/* mocks */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:16px}
+.mcard{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:#fff;display:grid;gap:6px}
+.mcard .meta{font-size:12.5px;color:var(--soft)}
+.mcard .last{font-size:13px;font-weight:700}
+.exam{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media(max-width:860px){.exam{grid-template-columns:1fr}}
+.ebar{position:sticky;top:calc(58px + env(safe-area-inset-top,0px));z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px max(4vw,16px)}
+.ebar .in{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.timer{font:800 22px Archivo,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.timer.low{color:var(--bad)}
+.secs{display:flex;gap:6px;flex-wrap:wrap}
+.secs button{font:700 13px Inter,'Noto Sans Devanagari',sans-serif;border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:0 12px;min-height:36px;cursor:pointer;color:var(--ink);display:flex;align-items:center;gap:6px}
+.secs button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.pal{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff;position:sticky;top:130px}
+@media(max-width:860px){.pal{position:static}}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:10px;max-height:46vh;overflow-y:auto}
+.pgrid button{height:38px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font:700 13px Inter,sans-serif;cursor:pointer;color:var(--ink)}
+.pgrid button.ans{background:var(--ok);border-color:var(--ok);color:#fff}
+.pgrid button.mark{background:#8a5cf6;border-color:#8a5cf6;color:#fff}
+.pgrid button.cur{outline:3px solid var(--ink);outline-offset:1px}
+.pkey{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--soft);margin-top:10px}
+.pkey i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1.5px solid var(--line)}
+.eact{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.confirm{background:#fff7e6;border:1.5px solid #f5c26b;border-radius:12px;padding:12px;margin-top:12px;font-size:14px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.big{font:800 clamp(40px,7vw,64px) Archivo,sans-serif;line-height:1}
+.rv .opt{cursor:default}
+.filter{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+footer{font-size:12.5px;color:var(--soft)}
+.loading{padding:60px 0;text-align:center;color:var(--soft)}
+</style>
+</head>
+<body>
+<header class="bar"><div class="in">
+  <a class="logo" href="#plan">SSC CGL Roadmap</a>
+  <nav class="nav" id="nav"></nav>
+  <div class="lang" role="group" aria-label="Language"><button id="lEn">English</button><button id="lHi">हिंदी</button></div>
+</div></header>
+<main id="app"><p class="loading">Loading…</p></main>
+<section class="band alt" style="padding-block:20px"><div class="in"><footer id="foot"></footer></div></section>
+
+<script>
+{
+const L0={
+ plan:['Plan','योजना'],mocks:['Mock tests','मॉक टेस्ट'],
+ title:['SSC CGL Roadmap','SSC CGL रोडमैप'],
+ intro:['A free 6-month plan where everything is on this site: notes, worked examples, practice questions and full mock tests. Click any topic to study it.','6 महीने की मुफ़्त योजना — सब कुछ इसी साइट पर: नोट्स, हल किए उदाहरण, अभ्यास प्रश्न और पूरे मॉक टेस्ट। किसी भी टॉपिक पर क्लिक करके पढ़ें।'],
+ totalTime:['total study time','कुल पढ़ाई का समय'],questions:['questions','प्रश्न'],fullMocks:['full mocks','पूरे मॉक'],ticked:['tasks ticked','पूरे किए काम'],months:['6 months','6 महीने'],weeks26:['26 weeks','26 सप्ताह'],
+ done:['done','पूरा'],topics:['topics','टॉपिक'],of:['of','में से'],
+ studyTime:['study time','पढ़ाई का समय'],topicsTicked:['topics ticked','टॉपिक पूरे'],weeksL:['weeks','सप्ताह'],avgDay:['average per day','प्रतिदिन औसत'],
+ month:['Month','महीना'],week:['Week','सप्ताह'],day:['Day','दिन'],weeksR:['weeks','सप्ताह'],days:['days','दिन'],
+ prevW:['← Previous week','← पिछला सप्ताह'],nextW:['Next week →','अगला सप्ताह →'],
+ total:['Total','कुल'],mockWeek:['Mock week','मॉक सप्ताह'],sunday:['Sunday','रविवार'],tickFinish:['Tick as you finish','पूरा होने पर टिक करें'],
+ notes:['Notes','नोट्स'],example:['Worked example','हल किया उदाहरण'],practice:['Practice','अभ्यास'],more:['More help','और मदद'],
+ back:['← Back to plan','← योजना पर वापस'],inWeek:['Planned in week','सप्ताह में'],markDone:['Mark week done','सप्ताह पूरा करें'],
+ check:['Check','जाँचें'],correct:['Correct','सही'],wrong:['Wrong','गलत'],answer:['Answer','उत्तर'],retry:['Try again','फिर से करें'],
+ scoreL:['Score','स्कोर'],best:['Best','सर्वश्रेष्ठ'],notReady:['This lesson is being written. Check back soon.','यह पाठ अभी लिखा जा रहा है। जल्द देखें।'],
+ extraHelp:['Optional extra practice outside this site:','इस साइट के बाहर अतिरिक्त अभ्यास (वैकल्पिक):'],
+ mocksIntro:['Full-length tests built like the real exam. Tier 1: 100 questions, 60 minutes, +2 / −0.5. Tier 2 Paper 1: 150 questions, 2 h 15 min, +3 / −1. Your scores are saved in this browser.','असली परीक्षा जैसे पूरे टेस्ट। टियर 1: 100 प्रश्न, 60 मिनट, +2 / −0.5। टियर 2 पेपर 1: 150 प्रश्न, 2 घंटे 15 मिनट, +3 / −1। आपके स्कोर इसी ब्राउज़र में सेव रहते हैं।'],
+ tier1:['Tier 1 mocks','टियर 1 मॉक'],tier2:['Tier 2 mocks','टियर 2 मॉक'],start:['Start','शुरू करें'],again:['Retake','फिर से दें'],lastScore:['Last score','पिछला स्कोर'],
+ minutes:['min','मिनट'],submit:['Submit test','टेस्ट सबमिट करें'],sureSubmit:['Submit now? You cannot change answers after this.','अभी सबमिट करें? इसके बाद उत्तर नहीं बदल सकते।'],yesSubmit:['Yes, submit','हाँ, सबमिट करें'],cancel:['Keep going','जारी रखें'],
+ prev:['Previous','पिछला'],next:['Save & next','सेव और अगला'],mark:['Mark for review','रिव्यू के लिए मार्क'],clear:['Clear','हटाएँ'],
+ answered:['Answered','उत्तर दिया'],marked:['Marked','मार्क किया'],notAns:['Not answered','उत्तर नहीं'],
+ result:['Result','परिणाम'],accuracy:['accuracy','सटीकता'],attempted:['attempted','प्रयास'],skipped:['skipped','छोड़े'],timeUsed:['time used','लगा समय'],
+ review:['Review answers','उत्तर देखें'],all:['All','सभी'],onlyWrong:['Wrong','गलत'],onlySkipped:['Skipped','छोड़े'],backMocks:['← All mocks','← सभी मॉक'],
+ section:['Section','सेक्शन'],marks:['marks','अंक'],
+ bankNote:['Questions come from this site’s question bank, so some repeat across mocks.','प्रश्न इसी साइट के प्रश्न बैंक से आते हैं, इसलिए कुछ प्रश्न मॉक में दोहराए जा सकते हैं।'],
+ foot:['Exam pattern from the official SSC CGL 2026 notice. Tier 1 is only to qualify; Tier 2 Paper 1 (390 marks) decides rank. All notes and questions on this site are original practice material. Progress is saved only in this browser.','परीक्षा पैटर्न आधिकारिक SSC CGL 2026 नोटिस से। टियर 1 केवल क्वालीफ़ाई करने के लिए है; रैंक टियर 2 पेपर 1 (390 अंक) से बनती है। इस साइट के सभी नोट्स और प्रश्न मूल अभ्यास सामग्री हैं। प्रगति केवल इसी ब्राउज़र में सेव होती है।'],
+ openLesson:['Open lesson','पाठ खोलें'],video:['Video class','वीडियो क्लास'],toppers:['What toppers use for this subject','इस विषय के लिए टॉपर्स क्या इस्तेमाल करते हैं'],teacher:['Teachers','शिक्षक'],book:['Books','पुस्तकें'],noVideo:['Video for this topic is being added. Read the notes meanwhile.','इस टॉपिक का वीडियो जोड़ा जा रहा है। तब तक नोट्स पढ़ें।'],howTo:['How to study this topic: watch the class → read the notes → do the worked example → solve the practice questions → tick it done.','इस टॉपिक को कैसे पढ़ें: वीडियो क्लास देखें → नोट्स पढ़ें → हल किया उदाहरण करें → अभ्यास प्रश्न हल करें → पूरा टिक करें।'],takeMock:['Take this mock','यह मॉक दें']
+};
+const SUB={m:[['Maths','गणित'],'var(--m)'],r:[['Reasoning','तर्कशक्ति'],'var(--r)'],e:[['English','अंग्रेज़ी'],'var(--e)'],g:[['General Awareness','सामान्य जागरूकता'],'var(--g)'],c:[['Computer + typing','कंप्यूटर + टाइपिंग'],'var(--c)'],x:[['Mock test','मॉक टेस्ट'],'var(--x)']};
+const T={
+ m:["Tables, squares, cubes + simplification","Number system","Percentage","Profit, loss, discount","Ratio, proportion, partnership","Average + ages","Mixture and alligation","Simple + compound interest","Time and work, pipes","Speed, distance, trains, boats","Algebra: identities","Algebra: equations and values","Geometry: lines and triangles","Geometry: centres, similarity","Geometry: circles","Geometry: quadrilaterals, polygons","Trigonometry: ratios, identities","Trigonometry: max-min, heights","Mensuration 2D","Mensuration 3D","Data interpretation (charts)","Statistics + coordinate geometry"],
+ r:["Number and letter series","Analogy","Odd one out","Coding-decoding","Blood relations","Direction sense","Order and ranking","Seating arrangement","Syllogism","Venn diagrams","Puzzles","Maths operations, missing numbers","Dictionary order, word formation","Counting figures","Embedded + figure completion","Mirror and water images","Paper folding and cutting","Cube and dice","Clock and calendar","Statement and conclusion","Figure series","Mixed old papers (Kiran)"],
+ e:["Parts of speech","Tenses","Subject-verb agreement","Articles + prepositions","Nouns + pronouns","Adjectives, adverbs, conjunctions","Error spotting","Sentence improvement","Active and passive voice","Direct and indirect speech","Synonyms + antonyms","Idioms and phrases","One-word substitution","Spelling errors","Fill in the blanks","Cloze test","Reading passages I","Reading passages II","Para jumbles","Voice + narration old papers","Vocabulary old papers","Mixed Tier 2 sets"],
+ g:["Ancient history","Medieval history","Modern history I","Freedom struggle","Art and culture","Polity: constitution basics","Polity: parliament, judiciary","Geography: India physical","Geography: rivers, soil, climate","World geography","Economy basics","Banking, budget, schemes","Physics","Chemistry","Biology I","Biology II","Static GK: dances, festivals","Static GK: books, awards, firsts","Sports","Science and technology","Current affairs: last 6 months","GK old papers (Pinnacle)"],
+ c:["Computer basics","Input and output devices","Memory and storage","Software + operating system","MS Word","MS Word shortcuts","MS Excel","Excel formulas","PowerPoint","Internet basics","Email","Networking","Cyber security","File types and extensions","Number systems","Keyboard shortcuts","Database basics","Cloud and new tech","MS Office mixed","Computer old papers I","Computer old papers II","Computer old papers III"]
+};
+const TH={
+ m:["पहाड़े, वर्ग, घन + सरलीकरण","संख्या पद्धति","प्रतिशत","लाभ, हानि, छूट","अनुपात, समानुपात, साझेदारी","औसत + आयु","मिश्रण और एलीगेशन","साधारण + चक्रवृद्धि ब्याज","समय और कार्य, पाइप","चाल, दूरी, रेलगाड़ी, नाव","बीजगणित: सर्वसमिकाएँ","बीजगणित: समीकरण और मान","ज्यामिति: रेखाएँ और त्रिभुज","ज्यामिति: केंद्र, समरूपता","ज्यामिति: वृत्त","ज्यामिति: चतुर्भुज, बहुभुज","त्रिकोणमिति: अनुपात, सर्वसमिकाएँ","त्रिकोणमिति: अधिकतम-न्यूनतम, ऊँचाई","क्षेत्रमिति 2D","क्षेत्रमिति 3D","आँकड़ा निर्वचन (चार्ट)","सांख्यिकी + निर्देशांक ज्यामिति"],
+ r:["संख्या और अक्षर श्रृंखला","सादृश्यता","विषम को चुनें","कोडिंग-डिकोडिंग","रक्त संबंध","दिशा ज्ञान","क्रम और रैंकिंग","बैठक व्यवस्था","न्याय निगमन (Syllogism)","वेन आरेख","पहेलियाँ","गणितीय संक्रियाएँ, लुप्त संख्या","शब्दकोश क्रम, शब्द निर्माण","आकृतियों की गिनती","निहित + आकृति पूर्ति","दर्पण और जल प्रतिबिंब","कागज़ मोड़ना और काटना","घन और पासा","घड़ी और कैलेंडर","कथन और निष्कर्ष","आकृति श्रृंखला","मिश्रित पुराने प्रश्न (Kiran)"],
+ e:["शब्द भेद (Parts of speech)","काल (Tenses)","कर्ता-क्रिया सहमति","आर्टिकल + प्रीपोज़िशन","संज्ञा + सर्वनाम","विशेषण, क्रियाविशेषण, संयोजक","त्रुटि पहचान (Error spotting)","वाक्य सुधार","एक्टिव और पैसिव वॉइस","डायरेक्ट और इनडायरेक्ट स्पीच","पर्यायवाची + विलोम","मुहावरे और वाक्यांश","एक शब्द प्रतिस्थापन","वर्तनी की त्रुटियाँ","रिक्त स्थान भरें","क्लोज़ टेस्ट","अपठित गद्यांश I","अपठित गद्यांश II","पैरा जंबल्स","वॉइस + नैरेशन पुराने प्रश्न","शब्दावली पुराने प्रश्न","मिश्रित टियर 2 सेट"],
+ g:["प्राचीन इतिहास","मध्यकालीन इतिहास","आधुनिक इतिहास I","स्वतंत्रता संग्राम","कला और संस्कृति","राजव्यवस्था: संविधान की मूल बातें","राजव्यवस्था: संसद, न्यायपालिका","भूगोल: भारत का भौतिक स्वरूप","भूगोल: नदियाँ, मिट्टी, जलवायु","विश्व भूगोल","अर्थव्यवस्था की मूल बातें","बैंकिंग, बजट, योजनाएँ","भौतिक विज्ञान","रसायन विज्ञान","जीव विज्ञान I","जीव विज्ञान II","स्थैतिक GK: नृत्य, त्योहार","स्थैतिक GK: पुस्तकें, पुरस्कार, प्रथम","खेल","विज्ञान और प्रौद्योगिकी","करंट अफेयर्स: पिछले 6 महीने","GK पुराने प्रश्न (Pinnacle)"],
+ c:["कंप्यूटर की मूल बातें","इनपुट और आउटपुट डिवाइस","मेमोरी और स्टोरेज","सॉफ्टवेयर + ऑपरेटिंग सिस्टम","MS Word","MS Word शॉर्टकट","MS Excel","Excel फ़ॉर्मूले","PowerPoint","इंटरनेट की मूल बातें","ईमेल","नेटवर्किंग","साइबर सुरक्षा","फ़ाइल प्रकार और एक्सटेंशन","संख्या पद्धति","कीबोर्ड शॉर्टकट","डेटाबेस की मूल बातें","क्लाउड और नई तकनीक","MS Office मिश्रित","कंप्यूटर पुराने प्रश्न I","कंप्यूटर पुराने प्रश्न II","कंप्यूटर पुराने प्रश्न III"]
+};
+const MONTHS=[{w:[0,1,2,3],t:['Basics','बुनियाद'],goal:['Build speed with numbers, learn grammar rules and start GK reading. Typing every day from day one.','संख्याओं में गति बनाएँ, व्याकरण के नियम सीखें और GK पढ़ना शुरू करें। पहले दिन से रोज़ टाइपिंग।']},
+ {w:[4,5,6,7],t:['Arithmetic','अंकगणित'],goal:['Finish the arithmetic chapters, a big share of Maths questions. Sunday mocks start in week 4.','अंकगणित के अध्याय पूरे करें — गणित के बहुत प्रश्न यहीं से आते हैं। सप्ताह 4 से रविवार को मॉक।']},
+ {w:[8,9,10,11,12],t:['Algebra + reasoning','बीजगणित + तर्कशक्ति'],goal:['Time-work, speed, algebra. Reasoning puzzles and seating. English moves to voice, narration and vocabulary.','समय-कार्य, चाल, बीजगणित। रीज़निंग में पहेलियाँ और बैठक व्यवस्था। अंग्रेज़ी में वॉइस, नैरेशन और शब्दावली।']},
+ {w:[13,14,15,16],t:['Geometry','ज्यामिति'],goal:['Geometry and trigonometry, the heaviest advanced topics. Tier 2 mock every other Sunday.','ज्यामिति और त्रिकोणमिति — सबसे भारी उन्नत टॉपिक। हर दूसरे रविवार टियर 2 मॉक।']},
+ {w:[17,18,19,20,21],t:['Mensuration + old papers','क्षेत्रमिति + पुराने प्रश्न'],goal:['Finish the syllabus: mensuration, charts, reading passages, current affairs. Old papers for every subject.','सिलेबस पूरा करें: क्षेत्रमिति, चार्ट, गद्यांश, करंट अफेयर्स। हर विषय के पुराने प्रश्न।']},
+ {w:[22,23,24,25],t:['Mock month','मॉक महीना'],goal:['No new topics. One full mock every day, checked the same day, then weak topics, formulas and words.','कोई नया टॉपिक नहीं। रोज़ एक पूरा मॉक, उसी दिन जाँच, फिर कमज़ोर टॉपिक, फ़ॉर्मूले और शब्द।']}];
+const LEARN=22,DAYN=[['Monday','सोमवार'],['Tuesday','मंगलवार'],['Wednesday','बुधवार'],['Thursday','गुरुवार'],['Friday','शुक्रवार'],['Saturday','शनिवार'],['Sunday','रविवार']];
+const D={
+ m:[[['Learn the concept + 20 easy questions','कॉन्सेप्ट सीखें + 20 आसान प्रश्न'],20],[['Practice 40 questions','40 प्रश्नों का अभ्यास'],40],[['40 questions with a timer','टाइमर के साथ 40 प्रश्न'],40],[['Old papers on this topic: 40 questions','इस टॉपिक के पुराने प्रश्न: 40'],40],[['Short tricks + 30 mixed questions','शॉर्ट ट्रिक + 30 मिश्रित प्रश्न'],30],[['Week test: 25 questions in 20 min','साप्ताहिक टेस्ट: 20 मिनट में 25 प्रश्न'],25]],
+ r:[[['Learn + 15 questions','सीखें + 15 प्रश्न'],15],[['30 questions','30 प्रश्न'],30],[['Old papers: 30 questions','पुराने प्रश्न: 30'],30],[['30 questions with a timer','टाइमर के साथ 30 प्रश्न'],30],[['30 mixed with older topics','पुराने टॉपिक के साथ 30 मिश्रित'],30],[['Week test: 25 questions in 15 min','साप्ताहिक टेस्ट: 15 मिनट में 25 प्रश्न'],25]],
+ e:[[['Learn the rules + 15 questions + 10 new words','नियम सीखें + 15 प्रश्न + 10 नए शब्द'],15],[['30 questions + 10 new words','30 प्रश्न + 10 नए शब्द'],30],[['Old papers: 30 questions + 10 words','पुराने प्रश्न: 30 + 10 शब्द'],30],[['1 reading passage + 20 questions + 10 words','1 गद्यांश + 20 प्रश्न + 10 शब्द'],25],[['30 mixed questions + 10 words','30 मिश्रित प्रश्न + 10 शब्द'],30],[['Week test: 25 questions + revise 60 words','साप्ताहिक टेस्ट: 25 प्रश्न + 60 शब्द दोहराएँ'],25]],
+ g:[[['Read part 1 + today’s news','भाग 1 पढ़ें + आज की खबरें'],0],[['Read part 2 + news','भाग 2 पढ़ें + खबरें'],0],[['Read part 3 + news','भाग 3 पढ़ें + खबरें'],0],[['Short notes + 30 questions + news','छोटे नोट्स + 30 प्रश्न + खबरें'],30],[['Old papers: 30 questions + news','पुराने प्रश्न: 30 + खबरें'],30],[['Revise the week + 50 questions','सप्ताह दोहराएँ + 50 प्रश्न'],50]]
+};
+const TOP={m:[['Aditya Ranjan (Rankers Gurukul) · Gagan Pratap · Rakesh Yadav','आदित्य रंजन (Rankers Gurukul) · गगन प्रताप · राकेश यादव'],['Rakesh Yadav 7300+ · Kiran SSC Maths old papers · Abhinay Sharma Advanced Maths (Tier 2)','राकेश यादव 7300+ · किरण SSC गणित पुराने प्रश्न · अभिनय शर्मा एडवांस मैथ्स (टियर 2)']],r:[['Vikramjeet Sir (Rankers Gurukul) · Piyush Varshney','विक्रमजीत सर (Rankers Gurukul) · पीयूष वार्ष्णेय'],['R.S. Aggarwal Verbal & Non-Verbal · Kiran / Pinnacle reasoning old papers','आर.एस. अग्रवाल वर्बल और नॉन-वर्बल · किरण / पिनेकल रीज़निंग पुराने प्रश्न']],e:[['Rani Ma\u2019am · Neetu Singh · Gopal Verma','रानी मैम · नीतू सिंह · गोपाल वर्मा'],['Neetu Singh Plinth to Paramount · Black Book (vocabulary) · Pinnacle English old papers','नीतू सिंह प्लिंथ टू पैरामाउंट · ब्लैक बुक (शब्दावली) · पिनेकल अंग्रेज़ी पुराने प्रश्न']],g:[['Parmar SSC · Parcham Classes · Aman Vashishth','परमार SSC · परचम क्लासेज़ · अमन वशिष्ठ'],['Lucent\u2019s General Knowledge · NCERT 6–10 · Pinnacle GK old papers · monthly current affairs','ल्यूसेंट सामान्य ज्ञान · NCERT 6–10 · पिनेकल GK पुराने प्रश्न · मासिक करंट अफेयर्स']],c:[['Sachin Arora · Preeti Ma\u2019am','सचिन अरोड़ा · प्रीति मैम'],['Kiran / Arihant objective computer · old SSC computer questions · daily typing practice','किरण / अरिहंत ऑब्जेक्टिव कंप्यूटर · SSC के पुराने कंप्यूटर प्रश्न · रोज़ टाइपिंग अभ्यास']]};
+const MIN={m:150,r:60,e:90,g:45,c:20};
+const TX={
+ typing:['Typing 10 min + read 10 min','टाइपिंग 10 मिनट + पढ़ाई 10 मिनट'],typingTest:['Typing test 15 min + 10 computer questions','टाइपिंग टेस्ट 15 मिनट + 10 कंप्यूटर प्रश्न'],
+ wr:['Week revision','साप्ताहिक दोहराव'],redo:['Redo the questions you got wrong this week','इस सप्ताह के गलत प्रश्न फिर से करें'],rev60:['Revise the 60 words + grammar rules','60 शब्द + व्याकरण नियम दोहराएँ'],revGK:['Revise GK notes','GK नोट्स दोहराएँ'],
+ nb:['Mistake notebook','गलतियों की कॉपी'],nbTxt:['Write the week’s tricks and mistakes','सप्ताह की ट्रिक और गलतियाँ लिखें'],
+ t1:['Tier 1 mock','टियर 1 मॉक'],t2:['Tier 2 mock','टियर 2 मॉक'],t1Txt:['Full Tier 1 mock: 100 questions, 60 min','पूरा टियर 1 मॉक: 100 प्रश्न, 60 मिनट'],t2Txt:['Full Tier 2 mock: 150 questions, 2 h 15 min','पूरा टियर 2 मॉक: 150 प्रश्न, 2 घंटे 15 मिनट'],
+ chk:['Check the mock','मॉक की जाँच'],chkTxt:['Check every question, even the right ones','हर प्रश्न जाँचें, सही वाले भी'],
+ fix:['Fix weak spots','कमज़ोरी सुधारें'],fixTxt:['Relearn the 2 weakest topics + 20 questions each','2 सबसे कमज़ोर टॉपिक फिर सीखें + हर एक के 20 प्रश्न'],
+ ready:['Exam ready','परीक्षा की तैयारी'],readyTxt:['Admit card, ID, route checked. Light revision only. Sleep early.','एडमिट कार्ड, ID, रास्ता जाँचें। हल्का दोहराव। जल्दी सोएँ।'],
+ fs:['Formula sheet','फ़ॉर्मूला शीट'],fsTxt:['Read the full formula sheet once','पूरी फ़ॉर्मूला शीट एक बार पढ़ें'],wl:['Word list','शब्द सूची'],wlTxt:['Read your own word list once','अपनी शब्द सूची एक बार पढ़ें'],
+ rest:['Rest','आराम'],restTxt:['Half day off. Walk, sleep on time.','आधा दिन छुट्टी। टहलें, समय पर सोएँ।'],
+ weak:['Weak topic','कमज़ोर टॉपिक'],weakTxt:['Revise the weakest topic from today’s mock + 30 questions','आज के मॉक का सबसे कमज़ोर टॉपिक दोहराएँ + 30 प्रश्न'],
+ fw:['Formulas + words','फ़ॉर्मूले + शब्द'],fwTxt:['15 min formula sheet + 15 min word list','15 मिनट फ़ॉर्मूला शीट + 15 मिनट शब्द सूची'],
+ ca:['Current affairs','करंट अफेयर्स'],caTxt:['Revise last 6 months of news','पिछले 6 महीने की खबरें दोहराएँ'],ty:['Typing','टाइपिंग'],tyTxt:['Typing test 15 min','टाइपिंग टेस्ट 15 मिनट'],
+ sunRev:['Sunday: revision','रविवार: दोहराव'],
+ sixMocks:['6 full mocks','6 पूरे मॉक'],fsw:['Formula sheet + weak topics','फ़ॉर्मूला शीट + कमज़ोर टॉपिक'],wlw:['Word list + weak topics','शब्द सूची + कमज़ोर टॉपिक'],car:['Current affairs revision','करंट अफेयर्स दोहराव'],tyd:['Typing test daily','रोज़ टाइपिंग टेस्ट']
+};
+/* ---------- state ---------- */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let lang=store.get('cgl_lang','en'),done=store.get('cgl_done',{}),stat=store.get('cgl_stat',{}),prac=store.get('cgl_prac',{}),mres=store.get('cgl_mres',{});
+const li=()=>lang==='hi'?1:0;
+const L=k=>L0[k]?L0[k][li()]:k;
+const tr=a=>Array.isArray(a)?a[li()]:a;
+const tn=(s,i)=>lang==='hi'?TH[s][i]:T[s][i];
+const pick=o=>o?(o[lang]||o.en):null;
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich=v=>esc(v).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const hm=m=>{const h=Math.floor(m/60),r=m%60,H=lang==='hi'?' घं':' h',M=lang==='hi'?' मि':' m';return h?(r?h+H+' '+r+M:h+H):r+M};
+const num=n=>n.toLocaleString('en-IN');
+const $=id=>document.getElementById(id);
+/* ---------- plan model ---------- */
+const sunMock=w=>w<3?null:(w>=13&&w%2===1?'t2':'t1');
+let mockSeq={};
+(()=>{let a=0,b=0;for(let w=0;w<26;w++)for(let d=0;d<7;d++){const k=kindOf(w,d);if(k==='t1')mockSeq[w+'-'+d]=['t1',++a];if(k==='t2')mockSeq[w+'-'+d]=['t2',++b]}})();
+function kindOf(w,d){if(w<LEARN)return d===6?sunMock(w):null;if(d===6)return null;return d%2===1?'t2':'t1'}
+const tasks=(w,d)=>{
+ if(w<LEARN&&d<6){const A=['m','r','e','g'].map(s=>({s,ti:w,top:null,txt:D[s][d][0],min:MIN[s],q:D[s][d][1]}));A.push({s:'c',ti:w,txt:d===5?TX.typingTest:TX.typing,min:20,q:d===5?10:0});return A}
+ if(w<LEARN){const sm=sunMock(w);
+  if(!sm)return[{s:'m',top:TX.wr,txt:TX.redo,min:60,q:30},{s:'e',top:TX.wr,txt:TX.rev60,min:30,q:0},{s:'g',top:TX.wr,txt:TX.revGK,min:30,q:0},{s:'x',top:TX.nb,txt:TX.nbTxt,min:30,q:0}];
+  const t2=sm==='t2';
+  return[{s:'x',top:t2?TX.t2:TX.t1,txt:t2?TX.t2Txt:TX.t1Txt,min:t2?135:60,q:t2?150:100,mock:mockSeq[w+'-6']},{s:'x',top:TX.chk,txt:TX.chkTxt,min:t2?60:45,q:0},{s:'m',top:TX.fix,txt:TX.fixTxt,min:60,q:40},{s:'x',top:TX.nb,txt:TX.nbTxt,min:20,q:0}]}
+ const fw=w-LEARN;
+ if(d===6)return fw===3?[{s:'x',top:TX.ready,txt:TX.readyTxt,min:60,q:0}]:[{s:'m',top:TX.fs,txt:TX.fsTxt,min:45,q:0},{s:'e',top:TX.wl,txt:TX.wlTxt,min:30,q:0},{s:'x',top:TX.rest,txt:TX.restTxt,min:0,q:0}];
+ const t2=d%2===1,weak=['m','e','r','m','e','g'][d];
+ return[{s:'x',top:t2?TX.t2:TX.t1,txt:t2?TX.t2Txt:TX.t1Txt,min:t2?135:60,q:t2?150:100,mock:mockSeq[w+'-'+d]},{s:'x',top:TX.chk,txt:TX.chkTxt,min:t2?60:45,q:0},{s:weak,top:TX.weak,txt:TX.weakTxt,min:60,q:30},{s:'m',top:TX.fw,txt:TX.fwTxt,min:30,q:0},{s:'g',top:TX.ca,txt:TX.caTxt,min:30,q:0},{s:'c',top:TX.ty,txt:TX.tyTxt,min:15,q:0}];
+};
+const branches=w=>w<LEARN?[['m',w],['r',w],['e',w],['g',w],['c',w],['x',sunMock(w)?(sunMock(w)==='t2'?TX.t2:TX.t1):TX.sunRev]]:[['x',TX.sixMocks],['m',TX.fsw],['e',TX.wlw],['g',TX.car],['c',TX.tyd]];
+const wd=w=>[0,1,2,3,4,5,6].map(d=>[w,d]);
+const sum=list=>{let min=0,q=0,n=0,k=0,mock=0;list.forEach(([w,d])=>tasks(w,d).forEach((t,i)=>{min+=t.min;q+=t.q;n++;if(done[w+'-'+d+'-'+i])k++;if(t.mock)mock++}));return{min,q,n,k,mock}};
+const topicDone=(w,s)=>stat[w+'-'+s]==='done';
+const weekDone=w=>branches(w).every(([s])=>topicDone(w,s));
+const ALL=[];for(let w=0;w<26;w++)ALL.push(...wd(w));
+const tile=a=>a.map(([b,t])=>`<div class="tile"><b>${b}</b><span>${t}</span></div>`).join('');
+const sname=s=>tr(SUB[s][0]);
+const topicLink=(s,i,label)=>`<a class="tl" href="#topic-${s}-${i}">${esc(label||tn(s,i))}</a>`;
+/* ---------- data ---------- */
+const DATA={};let RES=null,VID={};
+const loadAll=()=>Promise.all(['m','r','e','g','c'].map(s=>fetch('data/'+s+'.json').then(r=>r.ok?r.json():[]).catch(()=>[]).then(j=>{DATA[s]=j}))).then(()=>fetch('data/links.json').then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{RES=j})).then(()=>fetch('data/videos.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{VID=j||{}}));
+const lesson=(s,i)=>(DATA[s]||[])[i]||null;
+const bank=s=>{const out=[];(DATA[s]||[]).forEach((t,i)=>t&&t.questions&&t.questions.forEach((q,j)=>out.push({s,i,j,q})));return out};
+/* ---------- planner view ---------- */
+let selW=store.get('cgl_selw',0);
+const viewPlan=()=>{
+ const s=sum(ALL);let n=0,dn=0;for(let w=0;w<26;w++)branches(w).forEach(([x])=>{n++;if(topicDone(w,x))dn++});
+ const mi=MONTHS.findIndex(M=>M.w.includes(selW)),M=MONTHS[mi],ms=sum(M.w.flatMap(wd));let mn=0,mdn=0;M.w.forEach(w=>branches(w).forEach(([x])=>{mn++;if(topicDone(w,x))mdn++}));
+ const learn=M.w[0]<LEARN,cols=['m','r','e','g','c','x'];
+ const ws=sum(wd(selW)),per={};wd(selW).forEach(([w,d])=>tasks(w,d).forEach(t=>per[t.s]=(per[t.s]||0)+t.min));
+ const cellFor=(w,s,v)=>s==='x'?(learn&&sunMock(w)?`<a class="tl" href="#mock-${sunMock(w)}-${mockSeq[w+'-6'][1]}">${esc(tr(v))}</a>`:esc(tr(v))):topicLink(s,w);
+ const mtable=learn?`<thead><tr><th>${L('week')}</th>${cols.map(s=>`<th><i class="k" style="background:${SUB[s][1]};margin-right:5px"></i>${s==='x'?L('sunday'):sname(s)}</th>`).join('')}</tr></thead><tbody>${M.w.map(w=>{const x=sum(wd(w)),b=Object.fromEntries(branches(w));return `<tr class="${weekDone(w)?'wdone':''}"><td><div class="wcell"><label><input type="checkbox" data-week="${w}"${weekDone(w)?' checked':''}>${L('week')} ${w+1}</label><span>${hm(x.min)} · ${x.q} Q</span></div></td>${cols.map(s=>`<td data-l="${s==='x'?L('sunday'):sname(s)}"><div class="tp">${cellFor(w,s,b[s])}</div></td>`).join('')}</tr>`}).join('')}</tbody>`
+  :`<thead><tr><th>${L('week')}</th><th>${L('tickFinish')}</th></tr></thead><tbody>${M.w.map(w=>{const x=sum(wd(w));return `<tr class="${weekDone(w)?'wdone':''}"><td><div class="wcell"><label><input type="checkbox" data-week="${w}"${weekDone(w)?' checked':''}>${L('week')} ${w+1}</label><span>${hm(x.min)} · ${x.mock} ${L('fullMocks')}</span></div></td><td data-l=""><div class="tp">${branches(w).map(([s,l])=>`<i class="k" style="background:${SUB[s][1]};margin-right:6px"></i>${s==='x'?`<a class="tl" href="#mocks">${esc(tr(l))}</a>`:esc(tr(l))}`).join(' &nbsp; ')}</div></td></tr>`}).join('')}</tbody>`;
+ const dayCard=(w,d)=>{const A=tasks(w,d),x=sum([[w,d]]);return `<div class="day${d===6?' sun':''}"><div class="dh"><span class="d">${tr(DAYN[d])}</span><span class="dt">${L('day')} ${w*7+d+1}</span></div>${A.map((t,i)=>{const id=w+'-'+d+'-'+i,on=!!done[id];const head=t.ti!==undefined?topicLink(t.s,t.ti):t.mock?`<a class="tl" href="#mock-${t.mock[0]}-${t.mock[1]}">${esc(tr(t.top))} ${t.mock[1]}</a>`:esc(tr(t.top));return `<label class="task${on?' done':''}" style="--sc:${SUB[t.s][1]}"><input type="checkbox" data-id="${id}"${on?' checked':''}><span class="tx"><b><i class="k" style="background:${SUB[t.s][1]}"></i>${head}</b><span>${esc(tr(t.txt))}</span></span><span class="tm">${t.min?hm(t.min):''}${t.q?'<br>'+t.q+' Q':''}</span></label>`}).join('')}<div class="dfoot"><span>${L('total')} ${hm(x.min)} · ${x.q} Q</span><span>${x.k}/${x.n} ${L('done')}</span></div></div>`};
+ $('app').innerHTML=`<section class="band"><div class="in"><h1>${L('title')}</h1><p class="soft" style="margin-top:8px;max-width:64ch">${L('intro')}</p>
+ <div class="prog"><div class="pbar"><b style="width:${dn/n*100}%"></b></div><span class="ptxt">${Math.round(dn/n*100)}% ${L('done')} · ${dn} ${L('of')} ${n} ${L('topics')}</span></div>
+ <div class="tot">${tile([[hm(s.min),L('totalTime')],[num(s.q),L('questions')],[s.mock,L('fullMocks')],[s.k+' / '+s.n,L('ticked')],[L('months'),L('weeks26')]])}</div>
+ <div class="legend">${Object.keys(SUB).map(k=>`<span><i class="k" style="background:${SUB[k][1]}"></i>${sname(k)}</span>`).join('')}</div>
+ <div class="board" style="margin-top:20px">${MONTHS.map((M2,i)=>{let a=0,b=0;M2.w.forEach(w=>branches(w).forEach(([x])=>{a++;if(topicDone(w,x))b++}));return `<div class="mon" role="button" tabindex="0" data-m="${i}" aria-pressed="${M2.w.includes(selW)}"><div class="t">${L('month')} ${i+1}</div><div class="s">${tr(M2.t)}</div><div class="wks">${M2.w.map(w=>{const f=branches(w).filter(([x])=>topicDone(w,x)).length/branches(w).length;return `<button class="wk${w===selW?' sel':''}" data-w="${w}"><i style="height:${f*100}%"></i><span>${w+1}</span></button>`}).join('')}</div><div class="mbar"><b style="width:${b/a*100}%"></b></div></div>`}).join('')}</div></div></section>
+ <section class="band alt"><div class="in"><h2>${L('month')} ${mi+1}: ${tr(M.t)} (${L('weeksR')} ${M.w[0]+1}–${M.w[M.w.length-1]+1})</h2><p style="margin-top:6px">${tr(M.goal)}</p>
+ <div class="tot">${tile([[hm(ms.min),L('studyTime')],[num(ms.q),L('questions')],[ms.mock,L('fullMocks')],[mdn+' / '+mn,L('topicsTicked')],[M.w.length,L('weeksL')]])}</div>
+ <div class="scroll" style="margin-top:18px"><table class="mt">${mtable}</table></div></div></section>
+ <section class="band" id="weekSec"><div class="in"><div class="whead"><div><h2>${L('week')} ${selW+1} / 26</h2><p class="soft" style="margin-top:4px">${L('month')} ${mi+1} · ${L('days')} ${selW*7+1}–${selW*7+7}</p></div><div class="navb"><button class="btn ghost" id="prevW"${selW===0?' disabled':''}>${L('prevW')}</button><button class="btn ghost" id="nextW"${selW===25?' disabled':''}>${L('nextW')}</button></div></div>
+ <div class="tot">${tile([[hm(ws.min),L('studyTime')],[ws.q,L('questions')],[ws.mock,L('fullMocks')],[ws.k+' / '+ws.n,L('ticked')],[hm(Math.round(ws.min/7)),L('avgDay')]])}</div>
+ <div class="stack">${Object.keys(SUB).filter(k=>per[k]).map(k=>`<span style="flex:${per[k]};background:${SUB[k][1]}">${per[k]/ws.min>.09?sname(k).split(' ')[0]+' '+hm(per[k]):''}</span>`).join('')}</div>
+ <div class="days">${wd(selW).map(([w,d])=>dayCard(w,d)).join('')}</div></div></section>`;
+};
+/* ---------- lesson view ---------- */
+let ltab='video',pstate={};
+const viewTopic=(s,i)=>{
+ const data=lesson(s,i),title=tn(s,i),color=SUB[s][1],key=s+'-'+i,best=prac[key];
+ const extras=RES&&RES.topics?(RES.topics[s+'|'+T[s][i]]||[]):[];
+ let body='';
+ const vd=VID[s+'|'+T[s][i]],src=vd?(vd.list?'https://www.youtube-nocookie.com/embed/videoseries?list='+encodeURIComponent(vd.list):'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(vd.id)):'';
+ if(ltab==='video')body=`<p class="soft" style="margin-top:16px;max-width:80ch">${L('howTo')}</p>`+(vd?`<div class="vid"><iframe src="${src}" title="${esc(vd.title||'')}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="soft" style="font-size:13px;margin-top:6px">${esc(vd.title||'')} · ${esc(vd.author||'')}</p>`:`<div class="empty">${L('noVideo')}</div>`)+`<div class="topper"><h3>${L('toppers')}</h3><p><b>${L('teacher')}:</b> ${tr(TOP[s][0])}</p><p><b>${L('book')}:</b> ${tr(TOP[s][1])}</p></div>`;
+ else if(!data)body=`<div class="empty">${L('notReady')}</div>`;
+ else if(ltab==='notes')body=`<ol class="notes">${(pick(data.notes)||[]).map(n=>`<li>${rich(n)}</li>`).join('')}</ol>`;
+ else if(ltab==='example'){const ex=pick(data.example);body=ex?`<div class="ex"><p class="q">${rich(ex.q)}</p><ol>${ex.steps.map(x=>`<li>${rich(x)}</li>`).join('')}</ol></div>`:''}
+ else if(ltab==='practice'){const Q=data.questions||[],st=pstate[key]||(pstate[key]={});const got=Object.keys(st).filter(j=>st[j]===Q[j].a).length,ans=Object.keys(st).length;
+  body=`<div class="score"><span class="pill">${L('scoreL')}: ${got} / ${Q.length}</span>${best!==undefined?`<span class="pill">${L('best')}: ${best} / ${Q.length}</span>`:''}${ans?`<button class="btn ghost sm" id="retry">${L('retry')}</button>`:''}</div>`+
+  Q.map((q,j)=>{const v=pick(q),chosen=st[j];return `<div class="qcard"><p class="qn">Q${j+1}</p><p class="qt">${rich(v.q)}</p><div class="opts">${v.o.map((o,k)=>{let c='';if(chosen!==undefined){if(k===q.a)c=' right';else if(k===chosen)c=' wrong'}return `<button class="opt${c}" data-q="${j}" data-o="${k}"${chosen!==undefined?' disabled':''}><b>${'ABCD'[k]}</b><span>${rich(o)}</span></button>`}).join('')}</div>${chosen!==undefined?`<div class="xp"><b>${chosen===q.a?'✓ '+L('correct'):'✗ '+L('wrong')+' · '+L('answer')+': '+'ABCD'[q.a]}</b><br>${rich(v.x)}</div>`:''}</div>`}).join('')}
+ else body=`<p style="margin-top:16px">${L('extraHelp')}</p><div class="extra">${extras.length?extras.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}<span>${esc(x.url)}</span></a>`).join(''):'<p class="soft">—</p>'}</div>`;
+ const tabs=[['video',L('video')],['notes',L('notes')],['example',L('example')],['practice',L('practice')+(data?' ('+(data.questions||[]).length+')':'')],['more',L('more')]];
+ $('app').innerHTML=`<section class="band" style="--sc:${color}"><div class="in"><p class="crumb"><a class="tl" href="#plan">${L('back')}</a></p>
+ <div class="lhead" style="margin-top:10px"><div><p class="crumb"><i class="k" style="background:${color}"></i>${sname(s)} · ${L('inWeek')} ${i+1}</p><h1 style="margin-top:4px">${esc(title)}</h1></div>
+ <label class="btn ghost" style="gap:10px"><input type="checkbox" data-topic="${i}-${s}"${topicDone(i,s)?' checked':''}>${L('done')}</label></div>
+ <div class="ltabs" role="tablist">${tabs.map(([k,t])=>`<button role="tab" data-lt="${k}" aria-selected="${ltab===k}">${t}</button>`).join('')}</div>${body}
+ <div class="navb" style="margin-top:24px">${i>0?`<a class="btn ghost" href="#topic-${s}-${i-1}">← ${esc(tn(s,i-1))}</a>`:''}${i<21?`<a class="btn ghost" href="#topic-${s}-${i+1}">${esc(tn(s,i+1))} →</a>`:''}</div></div></section>`;
+};
+/* ---------- mocks ---------- */
+const MCFG={t1:{n:13,time:60,plus:2,minus:.5,secs:[['g',25],['r',25],['m',25],['e',25]]},t2:{n:30,time:135,plus:3,minus:1,secs:[['m',30],['r',30],['e',45],['g',25],['c',20]]}};
+const rng=seed=>()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
+const buildMock=(k,n)=>{const C=MCFG[k],R=rng((k==='t1'?1000:5000)+n*97);return C.secs.map(([s,c])=>{const B=bank(s).slice();for(let i=B.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[B[i],B[j]]=[B[j],B[i]]}return[s,B.slice(0,c)]})};
+let EX=null,tick=null;
+const viewMocks=()=>{const card=(k,n)=>{const r=mres[k+'-'+n];return `<div class="mcard"><h3>${k==='t1'?'Tier 1':'Tier 2'} · Mock ${n}</h3><p class="meta">${k==='t1'?'100 Q · 60 '+L('minutes')+' · 200 '+L('marks'):'150 Q · 135 '+L('minutes')+' · 390 + 60 '+L('marks')}</p>${r?`<p class="last">${L('lastScore')}: ${r.score} / ${r.max}</p>`:''}<a class="btn${r?' ghost':''}" href="#mock-${k}-${n}">${r?L('again'):L('start')}</a></div>`};
+ $('app').innerHTML=`<section class="band"><div class="in"><h1>${L('mocks')}</h1><p class="soft" style="margin-top:8px;max-width:70ch">${L('mocksIntro')}</p><p class="soft" style="margin-top:6px;font-size:13px">${L('bankNote')}</p>
+ <h2 style="margin-top:26px">${L('tier1')}</h2><div class="mgrid">${Array.from({length:MCFG.t1.n},(_,i)=>card('t1',i+1)).join('')}</div>
+ <h2 style="margin-top:30px">${L('tier2')}</h2><div class="mgrid">${Array.from({length:MCFG.t2.n},(_,i)=>card('t2',i+1)).join('')}</div></div></section>`};
+const startMock=(k,n)=>{const secs=buildMock(k,n);if(!secs.some(([,q])=>q.length)){$('app').innerHTML=`<section class="band"><div class="in"><div class="empty">${L('notReady')}</div></div></section>`;return}
+ EX={k,n,secs,cur:[0,0],ans:{},mark:{},left:MCFG[k].time*60,started:Date.now(),done:false,confirm:false,filter:'all'};renderExam();clearInterval(tick);tick=setInterval(()=>{if(!EX||EX.done)return;EX.left--;const t=$('timer');if(t){t.textContent=clock(EX.left);t.classList.toggle('low',EX.left<300)}if(EX.left<=0)finish()},1000)};
+const clock=s=>{s=Math.max(0,s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')};
+const qid=(si,qi)=>si+'-'+qi;
+const renderExam=()=>{if(EX.done)return renderResult();const[si,qi]=EX.cur,[s,Q]=EX.secs[si],item=Q[qi],v=pick(item.q),a=EX.ans[qid(si,qi)];let gq=0;for(let i=0;i<si;i++)gq+=EX.secs[i][1].length;
+ $('app').innerHTML=`<div class="ebar"><div class="in"><div class="secs">${EX.secs.map(([x,q],i)=>`<button data-sec="${i}" aria-pressed="${i===si}"><i class="k" style="background:${SUB[x][1]}"></i>${sname(x)} (${q.length})</button>`).join('')}</div><span class="timer${EX.left<300?' low':''}" id="timer">${clock(EX.left)}</span></div></div>
+ <section class="band"><div class="in exam"><div><div class="qcard" style="max-width:none;margin-top:0"><p class="qn">${sname(s)} · Q${gq+qi+1}</p><p class="qt">${rich(v.q)}</p><div class="opts">${v.o.map((o,k)=>`<button class="opt${a===k?' sel':''}" data-eo="${k}"><b>${'ABCD'[k]}</b><span>${rich(o)}</span></button>`).join('')}</div></div>
+ <div class="eact"><button class="btn ghost" id="eprev">${L('prev')}</button><button class="btn ghost" id="emark">${L('mark')}</button><button class="btn ghost" id="eclear">${L('clear')}</button><button class="btn" id="enext">${L('next')}</button></div></div>
+ <aside class="pal"><h3>${sname(s)}</h3><div class="pgrid">${Q.map((_,j)=>{const id=qid(si,j);return `<button data-pq="${j}" class="${EX.ans[id]!==undefined?'ans':''}${EX.mark[id]?' mark':''}${j===qi?' cur':''}">${j+1}</button>`}).join('')}</div>
+ <div class="pkey"><span><i style="background:var(--ok);border-color:var(--ok)"></i>${L('answered')}</span><span><i style="background:#8a5cf6;border-color:#8a5cf6"></i>${L('marked')}</span><span><i></i>${L('notAns')}</span></div>
+ <p class="soft" style="font-size:13px;margin-top:10px">${Object.keys(EX.ans).length} / ${EX.secs.reduce((a,[,q])=>a+q.length,0)} ${L('answered')}</p>
+ <button class="btn" style="width:100%;margin-top:12px" id="esub">${L('submit')}</button>${EX.confirm?`<div class="confirm">${L('sureSubmit')}<div class="eact"><button class="btn" id="eyes">${L('yesSubmit')}</button><button class="btn ghost" id="eno">${L('cancel')}</button></div></div>`:''}</aside></div></section>`};
+const score=()=>{const C=MCFG[EX.k];let tot=0,max=0,R=[];EX.secs.forEach(([s,Q],si)=>{let c=0,w=0,sk=0;Q.forEach((it,qi)=>{const a=EX.ans[qid(si,qi)];if(a===undefined)sk++;else if(a===it.q.a)c++;else w++});const isQ=EX.k==='t2'&&s==='c';const sc=c*C.plus-w*C.minus;if(!isQ){tot+=sc;max+=Q.length*C.plus}R.push({s,c,w,sk,sc,max:Q.length*C.plus,qual:isQ})});return{tot:Math.round(tot*100)/100,max,R}};
+const finish=()=>{if(!EX||EX.done)return;EX.done=true;clearInterval(tick);const r=score();mres[EX.k+'-'+EX.n]={score:r.tot,max:r.max,at:Date.now()};store.set('cgl_mres',mres);EX.used=Math.min(MCFG[EX.k].time*60,MCFG[EX.k].time*60-EX.left);renderResult();scrollTo(0,0)};
+const renderResult=()=>{const r=score(),all=r.R.reduce((a,x)=>({c:a.c+x.c,w:a.w+x.w,sk:a.sk+x.sk}),{c:0,w:0,sk:0});
+ const rows=[];EX.secs.forEach(([s,Q],si)=>Q.forEach((it,qi)=>{const a=EX.ans[qid(si,qi)],st=a===undefined?'skip':a===it.q.a?'ok':'bad';if(EX.filter==='all'||(EX.filter==='bad'&&st==='bad')||(EX.filter==='skip'&&st==='skip'))rows.push([s,si,qi,it,a])}));
+ $('app').innerHTML=`<section class="band"><div class="in"><p class="crumb"><a class="tl" href="#mocks">${L('backMocks')}</a></p><h1 style="margin-top:8px">${L('result')}: ${EX.k==='t1'?'Tier 1':'Tier 2'} · Mock ${EX.n}</h1>
+ <div class="res"><div class="tile"><span class="big">${r.tot}</span><span> / ${r.max} ${L('marks')}</span></div>${tile([[all.c,L('correct')],[all.w,L('wrong')],[all.sk,L('skipped')],[Math.round(all.c/Math.max(1,all.c+all.w)*100)+'%',L('accuracy')],[clock(EX.used||0),L('timeUsed')]])}</div>
+ <div class="scroll" style="margin-top:18px"><table><thead><tr><th>${L('section')}</th><th>${L('correct')}</th><th>${L('wrong')}</th><th>${L('skipped')}</th><th>${L('scoreL')}</th></tr></thead><tbody>${r.R.map(x=>`<tr><td><i class="k" style="background:${SUB[x.s][1]};margin-right:6px"></i>${sname(x.s)}${x.qual?' (pass only)':''}</td><td>${x.c}</td><td>${x.w}</td><td>${x.sk}</td><td><b>${x.sc}</b> / ${x.max}</td></tr>`).join('')}</tbody></table></div>
+ <h2 style="margin-top:28px">${L('review')}</h2><div class="filter">${[['all',L('all')],['bad',L('onlyWrong')],['skip',L('onlySkipped')]].map(([k,t])=>`<button class="btn sm${EX.filter===k?'':' ghost'}" data-f="${k}">${t}</button>`).join('')}</div>
+ <div class="rv">${rows.map(([s,si,qi,it,a])=>{const v=pick(it.q);return `<div class="qcard"><p class="qn"><i class="k" style="background:${SUB[s][1]};margin-right:6px"></i>${sname(s)} · ${topicLink(s,it.i)}</p><p class="qt">${rich(v.q)}</p><div class="opts">${v.o.map((o,k)=>`<div class="opt${k===it.q.a?' right':k===a?' wrong':''}"><b>${'ABCD'[k]}</b><span>${rich(o)}</span></div>`).join('')}</div><div class="xp">${rich(v.x)}</div></div>`}).join('')}</div></div></section>`};
+/* ---------- router ---------- */
+const route=()=>{const h=location.hash.slice(1)||'plan';let m;
+ if(EX&&!EX.done&&!h.startsWith('mock-')){clearInterval(tick);EX=null}
+ $('nav').innerHTML=`<a href="#plan"${h==='plan'||h.startsWith('topic')?' aria-current="page"':''}>${L('plan')}</a><a href="#mocks"${h.startsWith('mock')?' aria-current="page"':''}>${L('mocks')}</a>`;
+ $('foot').textContent=L('foot');
+ $('lEn').setAttribute('aria-pressed',lang==='en');$('lHi').setAttribute('aria-pressed',lang==='hi');document.body.classList.toggle('hi',lang==='hi');document.documentElement.lang=lang;
+ if(h==='plan')viewPlan();
+ else if((m=h.match(/^topic-([mregc])-(\d+)$/)))viewTopic(m[1],+m[2]);
+ else if(h==='mocks')viewMocks();
+ else if((m=h.match(/^mock-(t1|t2)-(\d+)$/))){if(EX&&EX.k===m[1]&&EX.n===+m[2])renderExam();else startMock(m[1],+m[2])}
+ else viewPlan()};
+const rerender=()=>{if(EX&&location.hash.startsWith('#mock-'))renderExam();else route()};
+let lastHash=location.hash;
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#topic')&&!lastHash.startsWith('#topic-'+location.hash.split('-')[1]))ltab='video';lastHash=location.hash;route();scrollTo(0,0)});
+/* ---------- events ---------- */
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.id){if(t.checked)done[t.dataset.id]=1;else delete done[t.dataset.id];store.set('cgl_done',done);viewPlan()}
+ else if(t.dataset.week){const w=+t.dataset.week;branches(w).forEach(([s])=>{if(t.checked)stat[w+'-'+s]='done';else delete stat[w+'-'+s]});store.set('cgl_stat',stat);viewPlan()}
+ else if(t.dataset.topic){const[w,s]=t.dataset.topic.split('-');if(t.checked)stat[w+'-'+s]='done';else delete stat[w+'-'+s];store.set('cgl_stat',stat)}});
+document.addEventListener('click',e=>{const t=e.target.closest('button,[data-m]');if(!t)return;
+ if(t.id==='lEn'||t.id==='lHi'){lang=t.id==='lEn'?'en':'hi';store.set('cgl_lang',lang);rerender();return}
+ if(t.dataset.w!==undefined&&t.classList.contains('wk')){selW=+t.dataset.w;store.set('cgl_selw',selW);viewPlan();return}
+ if(t.dataset.m!==undefined){selW=MONTHS[+t.dataset.m].w[0];store.set('cgl_selw',selW);viewPlan();return}
+ if(t.id==='prevW'){selW=Math.max(0,selW-1);store.set('cgl_selw',selW);viewPlan();$('weekSec').scrollIntoView();return}
+ if(t.id==='nextW'){selW=Math.min(25,selW+1);store.set('cgl_selw',selW);viewPlan();$('weekSec').scrollIntoView();return}
+ if(t.dataset.lt){ltab=t.dataset.lt;route();return}
+ if(t.dataset.q!==undefined&&t.dataset.o!==undefined){const m=location.hash.match(/^#topic-([mregc])-(\d+)$/);if(!m)return;const key=m[1]+'-'+m[2],st=pstate[key]||(pstate[key]={});st[t.dataset.q]=+t.dataset.o;const Q=lesson(m[1],+m[2]).questions;if(Object.keys(st).length===Q.length){const got=Object.keys(st).filter(j=>st[j]===Q[j].a).length;if(prac[key]===undefined||got>prac[key]){prac[key]=got;store.set('cgl_prac',prac)}}const y=scrollY;route();scrollTo(0,y);return}
+ if(t.id==='retry'){const m=location.hash.match(/^#topic-([mregc])-(\d+)$/);if(m){delete pstate[m[1]+'-'+m[2]];route()}return}
+ if(!EX)return;
+ const[si,qi]=EX.cur;
+ if(t.dataset.sec!==undefined){EX.cur=[+t.dataset.sec,0];EX.confirm=false;renderExam();return}
+ if(t.dataset.pq!==undefined){EX.cur=[si,+t.dataset.pq];renderExam();return}
+ if(t.dataset.eo!==undefined){EX.ans[qid(si,qi)]=+t.dataset.eo;renderExam();return}
+ const nextQ=()=>{const Q=EX.secs[si][1];if(qi<Q.length-1)EX.cur=[si,qi+1];else if(si<EX.secs.length-1)EX.cur=[si+1,0]};
+ if(t.id==='enext'){nextQ();renderExam();return}
+ if(t.id==='eprev'){if(qi>0)EX.cur=[si,qi-1];else if(si>0)EX.cur=[si-1,EX.secs[si-1][1].length-1];renderExam();return}
+ if(t.id==='emark'){const id=qid(si,qi);EX.mark[id]=!EX.mark[id];nextQ();renderExam();return}
+ if(t.id==='eclear'){delete EX.ans[qid(si,qi)];renderExam();return}
+ if(t.id==='esub'){EX.confirm=true;renderExam();return}
+ if(t.id==='eno'){EX.confirm=false;renderExam();return}
+ if(t.id==='eyes'){finish();return}
+ if(t.dataset.f){EX.filter=t.dataset.f;renderResult();return}});
+document.addEventListener('keydown',e=>{const m=e.target.closest&&e.target.closest('.mon');if(m&&e.target===m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();selW=MONTHS[+m.dataset.m].w[0];store.set('cgl_selw',selW);viewPlan()}});
+addEventListener('beforeunload',e=>{if(EX&&!EX.done){e.preventDefault();e.returnValue=''}});
+loadAll().then(route);
+}
+</script>
+</body>
+</html>
