@@ -138,6 +138,9 @@ th{font-size:12.5px;color:var(--soft);font-weight:600;white-space:nowrap}
 .libc h3{display:flex;align-items:center;gap:8px}
 .libc ol{margin:8px 0 0;padding-left:22px;display:grid;gap:4px;font-size:14px}
 .libc li::marker{color:var(--soft);font-size:12px}
+.lrow{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.wkl{flex:none;font-size:11.5px;font-weight:700;text-decoration:none;color:var(--sc);border:1.5px solid color-mix(in srgb,var(--sc) 45%,#fff);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.wkl:hover{background:var(--sc);color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chips a{font-weight:700;font-size:13px;text-decoration:none;border:1.5px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff}
 .chips a:hover{border-color:var(--ink)}
@@ -235,7 +238,7 @@ const L0={
  section:['Section','सेक्शन'],marks:['marks','अंक'],
  bankNote:['Questions come from this site’s question bank, so some repeat across mocks.','प्रश्न इसी साइट के प्रश्न बैंक से आते हैं, इसलिए कुछ प्रश्न मॉक में दोहराए जा सकते हैं।'],
  foot:['Exam pattern from the official SSC CGL 2026 notice. Tier 1 is only to qualify; Tier 2 Paper 1 (390 marks) decides rank. All notes and questions on this site are original practice material. Progress is saved only in this browser.','परीक्षा पैटर्न आधिकारिक SSC CGL 2026 नोटिस से। टियर 1 केवल क्वालीफ़ाई करने के लिए है; रैंक टियर 2 पेपर 1 (390 अंक) से बनती है। इस साइट के सभी नोट्स और प्रश्न मूल अभ्यास सामग्री हैं। प्रगति केवल इसी ब्राउज़र में सेव होती है।'],
- openLesson:['Open lesson','पाठ खोलें'],video:['Video class','वीडियो क्लास'],eg:['Example:','उदाहरण:'],tipL:['Remember:','याद रखें:'],lib:['Everything to study','पढ़ाई की पूरी सामग्री'],libIntro:['Every lesson, mock test and old paper on this site. Each lesson has a video class, easy notes, a worked example and practice questions.','इस साइट का हर पाठ, मॉक टेस्ट और पुराना पेपर। हर पाठ में वीडियो क्लास, आसान नोट्स, हल किया उदाहरण और अभ्यास प्रश्न हैं।'],pyq:['Real old papers','असली पुराने पेपर'],pyqIntro:['Real SSC CGL questions from past exams, as online tests with explanations. Same rules as Tier 1: +2 / −0.5.','पिछली परीक्षाओं के असली SSC CGL प्रश्न, व्याख्या के साथ ऑनलाइन टेस्ट के रूप में। टियर 1 जैसे नियम: +2 / −0.5।'],pyqSoon:['Old papers are being added.','पुराने पेपर जोड़े जा रहे हैं।'],tests:['Tests','टेस्ट'],toppers:['What toppers use for this subject','इस विषय के लिए टॉपर्स क्या इस्तेमाल करते हैं'],teacher:['Teachers','शिक्षक'],book:['Books','पुस्तकें'],noVideo:['Video for this topic is being added. Read the notes meanwhile.','इस टॉपिक का वीडियो जोड़ा जा रहा है। तब तक नोट्स पढ़ें।'],howTo:['How to study this topic: watch the class → read the notes → do the worked example → solve the practice questions → tick it done.','इस टॉपिक को कैसे पढ़ें: वीडियो क्लास देखें → नोट्स पढ़ें → हल किया उदाहरण करें → अभ्यास प्रश्न हल करें → पूरा टिक करें।'],takeMock:['Take this mock','यह मॉक दें']
+ openLesson:['Open lesson','पाठ खोलें'],video:['Video class','वीडियो क्लास'],eg:['Example:','उदाहरण:'],wk:['Week','सप्ताह'],openWeek:['Open this week\u2019s day plan','इस सप्ताह की दिनवार योजना खोलें'],libWeek:['The coloured "Week" tag shows when to study each topic. Click it to open that week\u2019s day-by-day plan.','रंगीन "सप्ताह" टैग बताता है कि कौन-सा टॉपिक कब पढ़ना है। उस पर क्लिक करके उस सप्ताह की दिनवार योजना खोलें।'],tipL:['Remember:','याद रखें:'],lib:['Everything to study','पढ़ाई की पूरी सामग्री'],libIntro:['Every lesson, mock test and old paper on this site. Each lesson has a video class, easy notes, a worked example and practice questions.','इस साइट का हर पाठ, मॉक टेस्ट और पुराना पेपर। हर पाठ में वीडियो क्लास, आसान नोट्स, हल किया उदाहरण और अभ्यास प्रश्न हैं।'],pyq:['Real old papers','असली पुराने पेपर'],pyqIntro:['Real SSC CGL questions from past exams, as online tests with explanations. Same rules as Tier 1: +2 / −0.5.','पिछली परीक्षाओं के असली SSC CGL प्रश्न, व्याख्या के साथ ऑनलाइन टेस्ट के रूप में। टियर 1 जैसे नियम: +2 / −0.5।'],pyqSoon:['Old papers are being added.','पुराने पेपर जोड़े जा रहे हैं।'],tests:['Tests','टेस्ट'],toppers:['What toppers use for this subject','इस विषय के लिए टॉपर्स क्या इस्तेमाल करते हैं'],teacher:['Teachers','शिक्षक'],book:['Books','पुस्तकें'],noVideo:['Video for this topic is being added. Read the notes meanwhile.','इस टॉपिक का वीडियो जोड़ा जा रहा है। तब तक नोट्स पढ़ें।'],howTo:['How to study this topic: watch the class → read the notes → do the worked example → solve the practice questions → tick it done.','इस टॉपिक को कैसे पढ़ें: वीडियो क्लास देखें → नोट्स पढ़ें → हल किया उदाहरण करें → अभ्यास प्रश्न हल करें → पूरा टिक करें।'],takeMock:['Take this mock','यह मॉक दें']
 };
 const SUB={m:[['Maths','गणित'],'var(--m)'],r:[['Reasoning','तर्कशक्ति'],'var(--r)'],e:[['English','अंग्रेज़ी'],'var(--e)'],g:[['General Awareness','सामान्य जागरूकता'],'var(--g)'],c:[['Computer + typing','कंप्यूटर + टाइपिंग'],'var(--c)'],x:[['Mock test','मॉक टेस्ट'],'var(--x)']};
 const T={
@@ -351,8 +354,8 @@ const viewPlan=()=>{
  <div class="stack">${Object.keys(SUB).filter(k=>per[k]).map(k=>`<span style="flex:${per[k]};background:${SUB[k][1]}">${per[k]/ws.min>.09?sname(k).split(' ')[0]+' '+hm(per[k]):''}</span>`).join('')}</div>
  <div class="days">${wd(selW).map(([w,d])=>dayCard(w,d)).join('')}</div></div></section>`;
 };
-const libHTML=()=>`<section class="band alt" id="library"><div class="in"><h2>${L('lib')}</h2><p class="soft" style="margin-top:6px;max-width:75ch">${L('libIntro')}</p>
- <div class="lib">${['m','r','e','g','c'].map(s=>`<div class="libc" style="--sc:${SUB[s][1]}"><h3><i class="k" style="background:${SUB[s][1]}"></i>${sname(s)}</h3><ol>${T[s].map((_,i)=>`<li>${topicLink(s,i)}${topicDone(i,s)?' ✓':''}</li>`).join('')}</ol></div>`).join('')}</div>
+const libHTML=()=>`<section class="band alt" id="library"><div class="in"><h2>${L('lib')}</h2><p class="soft" style="margin-top:6px;max-width:75ch">${L('libIntro')}</p><p style="margin-top:6px;font-weight:600">${L('libWeek')}</p>
+ <div class="lib">${['m','r','e','g','c'].map(s=>`<div class="libc" style="--sc:${SUB[s][1]}"><h3><i class="k" style="background:${SUB[s][1]}"></i>${sname(s)}</h3><ol>${T[s].map((_,i)=>`<li><span class="lrow">${topicLink(s,i)}${topicDone(i,s)?' ✓':''}<a class="wkl" href="#week-${i+1}" title="${L('openWeek')}">${L('wk')} ${i+1}</a></span></li>`).join('')}</ol></div>`).join('')}</div>
  <div class="lib" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
  <div class="libc" style="--sc:var(--x)"><h3>${L('tier1')}</h3><div class="chips">${Array.from({length:MCFG.t1.n},(_,i)=>`<a href="#mock-t1-${i+1}">${i+1}${mres['t1-'+(i+1)]?' ✓':''}</a>`).join('')}</div></div>
  <div class="libc" style="--sc:var(--x)"><h3>${L('tier2')}</h3><div class="chips">${Array.from({length:MCFG.t2.n},(_,i)=>`<a href="#mock-t2-${i+1}">${i+1}${mres['t2-'+(i+1)]?' ✓':''}</a>`).join('')}</div></div>
@@ -374,7 +377,7 @@ const viewTopic=(s,i)=>{
  else body=`<p style="margin-top:16px">${L('extraHelp')}</p><div class="extra">${extras.length?extras.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}<span>${esc(x.url)}</span></a>`).join(''):'<p class="soft">—</p>'}</div>`;
  const tabs=[['video',L('video')],['notes',L('notes')],['example',L('example')],['practice',L('practice')+(data?' ('+(data.questions||[]).length+')':'')],['more',L('more')]];
  $('app').innerHTML=`<section class="band" style="--sc:${color}"><div class="in"><p class="crumb"><a class="tl" href="#plan">${L('back')}</a></p>
- <div class="lhead" style="margin-top:10px"><div><p class="crumb"><i class="k" style="background:${color}"></i>${sname(s)} · ${L('inWeek')} ${i+1}</p><h1 style="margin-top:4px">${esc(title)}</h1></div>
+ <div class="lhead" style="margin-top:10px"><div><p class="crumb"><i class="k" style="background:${color}"></i>${sname(s)} · <a class="tl" href="#week-${i+1}">${L('inWeek')} ${i+1}</a></p><h1 style="margin-top:4px">${esc(title)}</h1></div>
  <label class="btn ghost" style="gap:10px"><input type="checkbox" data-topic="${i}-${s}"${topicDone(i,s)?' checked':''}>${L('done')}</label></div>
  <div class="ltabs" role="tablist">${tabs.map(([k,t])=>`<button role="tab" data-lt="${k}" aria-selected="${ltab===k}">${t}</button>`).join('')}</div>${body}
  <div class="navb" style="margin-top:24px">${i>0?`<a class="btn ghost" href="#topic-${s}-${i-1}">← ${esc(tn(s,i-1))}</a>`:''}${i<21?`<a class="btn ghost" href="#topic-${s}-${i+1}">${esc(tn(s,i+1))} →</a>`:''}</div></div></section>`;
@@ -414,10 +417,11 @@ const renderResult=()=>{const r=score(),all=r.R.reduce((a,x)=>({c:a.c+x.c,w:a.w+
 /* ---------- router ---------- */
 const route=()=>{const h=location.hash.slice(1)||'plan';let m;
  if(EX&&!EX.done&&!h.startsWith('mock-')&&!h.startsWith('pyq-')){clearInterval(tick);EX=null}
- $('nav').innerHTML=`<a href="#plan"${h==='plan'||h.startsWith('topic')?' aria-current="page"':''}>${L('plan')}</a><a href="#mocks"${h.startsWith('mock')||h.startsWith('pyq')?' aria-current="page"':''}>${L('mocks')}</a>`;
+ $('nav').innerHTML=`<a href="#plan"${h==='plan'||h.startsWith('topic')||h.startsWith('week')?' aria-current="page"':''}>${L('plan')}</a><a href="#mocks"${h.startsWith('mock')||h.startsWith('pyq')?' aria-current="page"':''}>${L('mocks')}</a>`;
  $('foot').textContent=L('foot');
  $('lEn').setAttribute('aria-pressed',lang==='en');$('lHi').setAttribute('aria-pressed',lang==='hi');document.body.classList.toggle('hi',lang==='hi');document.documentElement.lang=lang;
  if(h==='plan')viewPlan();
+ else if((m=h.match(/^week-(\d+)$/))){selW=Math.min(25,Math.max(0,+m[1]-1));store.set('cgl_selw',selW);viewPlan();requestAnimationFrame(()=>$('weekSec').scrollIntoView())}
  else if((m=h.match(/^topic-([mregc])-(\d+)$/)))viewTopic(m[1],+m[2]);
  else if(h==='mocks')viewMocks();
  else if((m=h.match(/^pyq-(\d+)$/))){if(EX&&EX.k==='pyq'&&EX.n===+m[1])renderExam();else startMock('pyq',+m[1])}
