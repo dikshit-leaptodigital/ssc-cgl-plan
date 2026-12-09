@@ -697,7 +697,7 @@ footer{font-size:12.5px;color:var(--soft)}
 
 <script>
 {
-const APP_VER='20261209215328';
+const APP_VER='20261209215340';
 const L0={
  plan:['Plan','योजना'],mocks:['Mock tests','मॉक टेस्ट'],
  title:['SSC CGL Roadmap','SSC CGL रोडमैप'],
@@ -1071,7 +1071,7 @@ const utoast=()=>{let t=$('utoast');if(!t){t=document.createElement('button');t.
 const setHTML=()=>`<div class="sh"><h1>${L('tSet')}</h1></div>${UPD?`<section class="setc updc"><h3>${svg('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',20)}${L('updAvail')}</h3><button type="button" class="btn updb" data-upd>${L('updNow')}</button></section>`:''}<section class="setc"><h3>${svg('<path d="M4 5h9M8.5 3v2M6 5c.5 3 2.5 5.5 5.5 7M11 5c-.6 3-3 6.5-6.5 8M13 21l4-9 4 9M14.5 18h5"/>',20)}${L('langT')}</h3><div class="seg" role="group" aria-label="${L('langT')}"><button type="button" data-setlang="en" aria-pressed="${lang==='en'}" lang="en">English</button><button type="button" data-setlang="hi" aria-pressed="${lang==='hi'}" lang="hi">हिंदी</button></div></section>
  <section class="setc"><h3>${svg('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',20)}${L('themeT')}</h3><div class="seg" role="group" aria-label="${L('themeT')}"><button type="button" data-settheme="light" aria-pressed="${!document.body.classList.contains('dark')}">${svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',18)}${L('light')}</button><button type="button" data-settheme="dark" aria-pressed="${document.body.classList.contains('dark')}">${svg('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',18)}${L('dark')}</button></div></section>
  <section class="setc"><h3>${svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',20)}${L('about')}</h3><p><b>🔒 ${L('ruleT')}</b> ${L('ruleB')}</p><p>${L('aboutTxt')}</p><p class="soft">${L('foot')}</p></section>
- <section class="setc"><h3>${svg('<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/>',20)}${L('appVer')}</h3><div class="verrow"><span><b>${APP_VER==='20261209215328'?'dev':esc(APP_VER)}</b>${UPD?'':`<small>${L('upToDate')}</small>`}</span><button type="button" class="btn ghost" data-upd>${L('refresh')}</button></div></section>`;
+ <section class="setc"><h3>${svg('<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/>',20)}${L('appVer')}</h3><div class="verrow"><span><b>${APP_VER==='__VER__'?'dev':esc(APP_VER)}</b>${UPD?'':`<small>${L('upToDate')}</small>`}</span><button type="button" class="btn ghost" data-upd>${L('refresh')}</button></div></section>`;
 const screens=()=>{const want=MQ.matches&&onPlan()&&!!$('weekSec');const B=document.body;
  let h=$('mhome'),st=$('mset'),n=$('bnav');
  if(!want){B.classList.remove('has-bn','mt-home','mt-plan','mt-set');[h,st,n].forEach(e=>e&&e.remove());return}
@@ -1105,7 +1105,7 @@ const practiceView=force=>{const P=$('panel');if(!P||EX&&EX.inPanel)return;const
 let UPD=false;
 const doUpd=()=>location.replace(location.pathname+'?u='+Date.now()+location.hash);
 const updUI=()=>{let p=$('updpill');const want=UPD&&!MQ.matches;if(!want){if(p)p.remove()}else if(!p){p=document.createElement('button');p.type='button';p.id='updpill';p.className='updpill';p.onclick=doUpd;document.body.appendChild(p)}if(p&&want)p.textContent=L('updPill');if(MQ.matches)sched()};
-const checkUpdate=async()=>{try{if(APP_VER==='20261209215328')return;const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j&&j.v&&j.v!==APP_VER&&!UPD){UPD=true;updUI()}}catch(e){}};
+const checkUpdate=async()=>{try{if(APP_VER==='__VER__')return;const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j&&j.v&&j.v!==APP_VER&&!UPD){UPD=true;updUI()}}catch(e){}};
 document.addEventListener('click',e=>{if(e.target.closest('[data-upd]'))doUpd()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
 setInterval(checkUpdate,600000);checkUpdate();
