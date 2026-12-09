@@ -491,7 +491,8 @@ footer{font-size:12.5px;color:var(--soft)}
  .qcard,.step,.ex{border-radius:16px;box-shadow:var(--sh);border-color:#eceef2}
  .opt{min-height:48px;border-radius:12px}
  #panel .btn.sm,.filter .btn,.score .btn{min-height:44px}
- .extra a{min-height:44px}
+ .extra a{min-height:44px;overflow-wrap:anywhere}
+ #panel p,#panel li,#panel .qt,#panel .sx,#panel .tip,#panel .xp,#panel .opt span{overflow-wrap:anywhere}
  /* mock: pinned timer + chips, palette sheet */
  #panel .ebar{top:var(--mh,72px);margin:0 -16px;padding:8px 16px;box-shadow:0 6px 14px -10px rgba(20,22,27,.3)}
  .hsw.w-secs{flex:1;min-width:0}
@@ -697,7 +698,7 @@ footer{font-size:12.5px;color:var(--soft)}
 
 <script>
 {
-const APP_VER='20261209215340';
+const APP_VER='20261209221044';
 const L0={
  plan:['Plan','योजना'],mocks:['Mock tests','मॉक टेस्ट'],
  title:['SSC CGL Roadmap','SSC CGL रोडमैप'],
